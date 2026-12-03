@@ -87,6 +87,16 @@ public:
         return false;
     }
 
+    void updatePriority(int id, int newPriority) {
+    int index = hash(id);
+
+    for (Ticket& current : buckets[index]) {
+        if (current.id == id) {
+            current.priority = newPriority;
+            return;
+        }
+    }
+}
     // Print the table in the exact format required by the handout.
     void print() const {
         // TODO
@@ -344,13 +354,7 @@ int main() {
             Ticket found;
 
             if (table.find(id, found)) {
-                found.priority = newPriority;
-
-                // Update the hash table.
-                table.remove(id);
-                table.insert(found);
-
-                // Update the heap.
+                table.updatePriority(id, newPriority);
                 pq.updatePriority(id, newPriority);
             }
         } else if (cmd == "CLOSE") {
